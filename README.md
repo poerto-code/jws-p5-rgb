@@ -66,9 +66,18 @@ Pin 4 dan 16 = GND. Pin 8 (E) tidak dipakai panel P5 64x32. RTC DS3231: SDA GPIO
 
 Kabel data masuk ke panel **kanan atas** (dilihat dari depan), berjalan ke kiri, turun, lalu berbalik ke kanan. Panel di baris genap dipasang terbalik (diputar 180 derajat). Daya 5 V disambungkan langsung ke tiap panel, tidak lewat board kontrol.
 
-## Skematik dan PCB
+## Skematik dan PCB full SMD
 
-[Skematik PDF](gambar/JWS_P5_RGB_skematik.pdf)
+Board 52 x 56 mm: ESP32-WROOM-32E, dua 74HCT245, RTC DS3231SN dengan baterai CR2032, konektor HUB75, konektor MP3, dan buzzer. Komponen kecil memakai ukuran 0805.
+
+| Berkas | Isi |
+|---|---|
+| [Proyek KiCad 10 (zip)](https://github.com/poerto-code/jws-p5-rgb/releases/latest/download/JWS_P5_RGB_PCB_fullsmd_KiCad.zip) | Skematik dan PCB yang bisa diedit |
+| [Gerber JLCPCB (zip)](https://github.com/poerto-code/jws-p5-rgb/releases/latest/download/JWS_P5_RGB_PCB_fullsmd_gerber_JLCPCB.zip) | Langsung diunggah ke JLCPCB |
+| [BOM](pcb-fullsmd/jlcpcb/p5rgb_dma_fullsmd_BOM_JLCPCB.csv), [CPL](pcb-fullsmd/jlcpcb/p5rgb_dma_fullsmd_CPL_JLCPCB.csv) | Untuk layanan perakitan. Nomor part LCSC belum diisi, pilih saat memesan |
+| [Skematik PDF](gambar/JWS_P5_RGB_skematik.pdf) | Untuk dilihat atau dicetak |
+
+Untuk memprogram, sambungkan USB-TTL yang punya pin DTR dan RTS ke header USB-TTL. Jangan sambungkan pin 5V-nya bila terminal 5V IN sudah diberi daya.
 
 ![Skematik](gambar/skematik.png)
 
@@ -80,4 +89,4 @@ Kabel data masuk ke panel **kanan atas** (dilihat dari depan), berjalan ke kiri,
 
 **English:** demo firmware for the JWS P5 RGB mosque prayer clock (ESP32-WROOM, P5 RGB HUB75 64x32 panels). Flash the file for your panel size at address 0x0; this erases everything already on the ESP32. Details: https://nindyasoft.my.id/en/jws/p5-rgb/
 
-(c) NindyaSoft. File demo boleh dipasang untuk mencoba; hak cipta firmware, skematik, dan PCB tetap pada NindyaSoft.
+(c) NindyaSoft. Demo bin dan berkas PCB dibagikan oleh NindyaSoft.
